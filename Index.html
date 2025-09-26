@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KTI Prime Health SWSHE Pitch - Final</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            overflow-x: hidden;
+        }
+        
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            position: relative;
+            background: white;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .slide:nth-child(odd) {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+        }
+        
+        .slide-number {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: #c41230;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(196,18,48,0.3);
+        }
+        
+        .property-badge {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(196, 18, 48, 0.9);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+        
+        h1 {
+            color: #c41230;
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        h2 {
+            color: #1a1a1a;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 700;
+        }
+        
+        h3 {
+            color: #c41230;
+            font-size: 1.8em;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+        
+        .tagline {
+            color: #d4af37;
+            font-size: 1.6em;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .content-box {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 5px solid #c41230;
+            margin: 20px 0;
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #c41230 0%, #8b0e24 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            box-shadow: 0 8px 20px rgba(196,18,48,0.3);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: 800;
+            color: #d4af37;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1em;
+            opacity: 0.95;
+        }
+        
+        .chart-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #c41230 0%, #8b0e24 100%);
+            color: white;
+            padding: 20px 50px;
+            font-size: 1.4em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(196,18,48,0.3);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 40px;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+        }
+        
+        .award-badge {
+            background: linear-gradient(135deg, #d4af37 0%, #f4e4a4 100%);
+            color: #1a1a1a;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(212,175,55,0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .process-flow {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .process-step {
+            background: white;
+            border: 3px solid #c41230;
+            padding: 20px;
+            border-radius: 15px;
+            width: 180px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .process-step::after {
+            content: '→';
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2em;
+            color: #d4af37;
+        }
+        
+        .process-step:last-child::after {
+            display: none;
+        }
+        
+        .quote-box {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            position: relative;
+            font-style: italic;
+            font-size: 1.3em;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .quote-box::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            font-size: 4em;
+            color: #d4af37;
+        }
+        
+        .proprietary-badge {
+            background: #c41230;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        
+        .kti-logo {
+            width: 150px;
+            height: auto;
+        }
+        
+        .dashboard-img {
+            width: 100%;
+            max-width: 900px;
+            margin: 20px auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .dashboard-img:hover {
+            transform: scale(1.02);
+        }
+        
+        .swshe-highlight {
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+            font-size: 1.2em;
+            box-shadow: 0 10px 30px rgba(46,125,50,0.3);
+        }
+        
+        .intervention-box {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .urgency-box {
+            background: #fff3cd;
+            border-left: 5px solid #f57c00;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        
+        .billing-demo {
+            background: #f5f5f5;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        
+        .problem-button {
+            padding: 20px;
+            border: 2px solid #c41230;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1em;
+            width: 100%;
+        }
+        
+        .problem-button:hover {
+            background: #ffebee;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(196,18,48,0.2);
+        }
+        
+        .billing-result {
+            margin-top: 20px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-radius: 10px;
+            display: none;
+            animation: slideInUp 0.5s;
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .integration-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .integration-box {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid #c41230;
+        }
+        
+        .integration-box h4 {
+            color: #c41230;
+            margin-bottom: 15px;
+        }
+        
+        .integration-box ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .integration-box li {
+            margin: 12px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .integration-box li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+        
+        .healthcare-ready {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 1.1em;
+        }
+        
+        .problem-solution-box {
+            background: #ffebee;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        
+        .barrier-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .barrier-table th {
+            background: #f5f5f5;
+            color: #c41230;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        .barrier-table td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .health-equity-box {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- SLIDE 1: OPENING -->
+    <div class="slide">
+        <div class="slide-number">1</div>
+        <div class="property-badge">Property of KTI</div>
+        <div class="logo-section">
+            <img src="https://mcusercontent.com/a85d6cade6584c6b501b45583/images/e5a4753c-cb1c-583c-9bf0-af1785263808.png" alt="KTI Logo" class="kti-logo">
+            <div class="award-badge">Colorado Tech Association Emerging Leader APEX 2025</div>
+        </div>
+        <h2>Making Invisible Work Visible - and Billable</h2>
+        <div class="tagline">"We Turn Prevention into Medicaid Revenue"</div>
+        
+        <div class="content-box">
+            <p style="font-size: 1.2em; line-height: 1.8; margin-bottom: 20px;">
+                <strong>Housing instability put my brother and me in foster care.</strong> Years later, managing 3,200 residents, I watched people with permanent vouchers lose housing repeatedly.
+            </p>
+            
+            <div class="quote-box">
+                You track violations but not root causes. Track when hours get cut, bills pile up. That's where eviction starts.
+            </div>
+            
+            <div style="background: #e8f5e9; padding: 20px; border-radius: 15px; margin: 20px 0; text-align: center;">
+                <h4 style="color: #2e7d32;">Amplifying Resident Voices Across 16 States</h4>
+                <p>3,200 Colorado households | 112 Denver PSH residents monitored daily | Real-time crisis prevention</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">140+</span>
+                    <span class="stat-label">SDOH Indicators</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">88%</span>
+                    <span class="stat-label">Housing Stability Rate</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">35%</span>
+                    <span class="stat-label">Fewer ER Visits</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">172%</span>
+                    <span class="stat-label">ROI Documented</span>
+                </div>
+            </div>
+            
+            <p style="font-size: 1.1em; text-align: center; margin-top: 30px; color: #666;">
+                <em>Brittany Katalenas, CEO & Founder | Patent Application 46512-1 | <a href="https://konnectedtech.com" style="color: #c41230;">konnectedtech.com</a></em>
+            </p>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: WHY NOW? WITH CLEAR PROBLEM/SOLUTION -->
+    <div class="slide">
+        <div class="slide-number">2</div>
+        <div class="property-badge">Property of KTI</div>
+        <h2>Why Now? The Perfect Storm</h2>
+        <div class="tagline">"3 Forces Converging = Historic Opportunity"</div>
+        
+        <div class="content-box">
+            <div class="urgency-box">
+                <h3 style="color: #f57c00;">⏰ CRITICAL TIMELINE</h3>
+                <ul style="font-size: 1.2em; line-height: 1.8;">
+                    <li><strong>January 2026:</strong> CMS decision on SWSHE</li>
+                    <li><strong>March 2025:</strong> ARPA funds expire</li>
+                    <li><strong>Today:</strong> 12 months to prove prevention works</li>
+                </ul>
+            </div>
+
+            <div class="problem-solution-box">
+                <h3 style="color: #c41230;">THE PROBLEM:</h3>
+                <p style="font-size: 1.3em;">Case managers prevent 27 crises monthly worth $81,000 in Medicaid savings, but can't bill for any of it. Programs die when grants end.</p>
+                
+                <h3 style="color: #2e7d32; margin-top: 20px;">THE SOLUTION:</h3>
+                <p style="font-size: 1.3em;">KTI makes prevention work billable through existing Medicaid codes. Programs become self-sustaining after 90 days.</p>
+            </div>
+
+            <div class="quote-box" style="font-style: normal;">
+                <p style="font-size: 1.3em; text-align: center;">
+                    <strong style="color: #d4af37;">If SWSHE succeeds:</strong><br>
+                    Colorado's 869 SWSHE sites receive $530M in Medicaid funding<br>
+                    for supportive housing services<br><br>
+                    <strong style="color: #d4af37;">If SWSHE fails:</strong><br>
+                    No Medicaid funding for supportive housing<br>
+                    869 people lose support, model dies nationwide
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: RESIDENT VOICES WITH HEALTH EQUITY -->
+    <div class="slide">
+        <div class="slide-number">3</div>
+        <div class="property-badge">Property of KTI</div>
+        <h2>112 Denver PSH Patients Show Us What's Billable</h2>
+        <div class="tagline">"Every SDOH Problem = Preventable Crisis = Medicaid Revenue"</div>
+        
+        <div class="content-box">
+            <div class="quote-box" style="font-size: 1.1em;">
+                "Rent increases yearly. Social security up 2.5%. 
+                Can't afford groceries. Nobody helps with paperwork."
+            </div>
+            
+            <h3 style="text-align: center;">This ONE Patient = 7 Billable Services:</h3>
+            <div style="background: #e8f5e9; padding: 20px; border-radius: 15px;">
+                <ul style="columns: 2; font-size: 1.1em;">
+                    <li>Benefits counseling (G0176) - $75</li>
+                    <li>Housing stabilization (T1017) - $120</li>
+                    <li>Nutrition counseling (Z59.4, 97802) - $85</li>
+                    <li>Safety planning (H0043) - $95</li>
+                    <li>Disability support (H0046) - $110</li>
+                    <li>Case management (90887) - $125</li>
+                    <li>Financial literacy (98960) - $90</li>
+                </ul>
+                <p style="text-align: center; font-size: 1.3em; margin-top: 15px;">
+                    <strong>Monthly value: $700 | Currently billing: $0</strong>
+                </p>
+            </div>
+            
+            <div class="health-equity-box">
+                <strong>Health Equity Impact:</strong> 68% of our PSH patients are BIPOC. 
+                42% have disabilities. We're closing the prevention gap for populations Medicaid historically overlooks.
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="preventableChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: GENEVA VILLAGE PROOF WITH CLINICAL OUTCOMES -->
+    <div class="slide">
+        <div class="slide-number">4</div>
+        <div class="property-badge">Property of KTI</div>
+        <h2>Geneva Village: Prevention Works</h2>
+        <div class="tagline">"12 Women, 100% Stability, 172% ROI"</div>
+        
+        <div class="content-box">
+            <div class="quote-box">
+                Mary, 77: "Nobody knew my benefits lapsed." Our continuous monitoring detected it. Case manager restored benefits.
+                <br><br>
+                <strong style="color: #d4af37;">Cost: $300. Savings: $10,000 emergency placement.</strong>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="roiChart"></canvas>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">35%</span>
+                    <span class="stat-label">Reduction in ER Visits</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">28%</span>
+                    <span class="stat-label">Fewer Hospitalizations</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">41%</span>
+                    <span class="stat-label">Better Med Adherence</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Housing = Healthcare</span>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px; font-size: 1.2em; color: #2e7d32;">
+                <strong>Clinical + Social + Behavioral = Total Patient Care</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMBINED SLIDE 5-6: HOW IT WORKS & SUSTAINS -->
+    <div class="slide">
+        <div class="slide-number">5</div>
+        <div class="property-badge">Property of KTI</div>
+        <h2>Self-Sustaining SDOH Intervention System</h2>
+        <div class="tagline">"We Don't Create New Work - We Make Current Work Billable"</div>
+        
+        <div class="content-box">
+            <!-- Simple Process Flow -->
+            <div class="process-flow">
+                <div class="process-step">
+                    <h4>DETECT</h4>
+                    <p>140+ SDOH Indicators</p>
+                </div>
+                <div class="process-step">
+                    <h4>PREVENT</h4>
+                    <p>Before Crisis</p>
+                </div>
+                <div class="process-step">
+                    <h4>DOCUMENT</h4>
+                    <p>Every Service</p>
+                </div>
+                <div class="process-step">
+                    <h4>BILL</h4>
+                    <p>Medicaid Pays</p>
+                </div>
+                <div class="process-step">
+                    <h4>SUSTAIN</h4>
+                    <p>Forever</p>
+                </div>
+            </div>
+            
+            <!-- Interactive Demo -->
+            <div class="billing-demo">
+                <h3 style="text-align: center; color: #c41230;">Click to See How Problems Become Revenue:</h3>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px;">
+                    <button class="problem-button" onclick="showBilling('housing')">
+                        "I worry about rent"
+                        <br><span style="color: #c41230; font-size: 2em;">⚠️</span>
+                    </button>
+                    <button class="problem-button" onclick="showBilling('benefits')">
+                        "My benefits expired"
+                        <br><span style="color: #c41230; font-size: 2em;">⚠️</span>
+                    </button>
+                    <button class="problem-button" onclick="showBilling('food')">
+                        "No food this week"
+                        <br><span style="color: #c41230; font-size: 2em;">⚠️</span>
+                    </button>
+                </div>
+                <div id="billing-result" class="billing-result">
+                    <!-- Results appear here -->
+                </div>
+            </div>
+            
+            <!-- The Math -->
+            <div style="background: linear-gradient(135deg, #e8f5e9 0%, #ffffff 100%); padding: 25px; border-radius: 15px; margin-top: 25px;">
+                <h3 style="text-align: center; color: #2e7d32;">Your $75K Investment Math:</h3>
+                <p style="text-align: center; font-size: 1.3em; margin-top: 15px;">
+                    <strong>3 sites × 30 patients × $700/month = $63,000/month</strong><br>
+                    <span style="color: #666; font-size: 0.9em;">Month 1-3: Your investment funds operations<br>
+                    Month 4+: Medicaid revenue sustains everything</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIMPLIFIED SLIDE 7: CURRENT IMPACT -->
+    <div class="slide">
+        <div class="slide-number">6</div>
+        <div class="property-badge">Property of KTI</div>
+        <h2>Population Health Management in Action</h2>
+        <div class="tagline">"27 Evictions Prevented = 27 Patients Stabilized"</div>
+        
+        <div class="content-box">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">27</span>
+                    <span class="stat-label">Evictions Prevented This Month</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">3,200</span>
+                    <span class="stat-label">Colorado Patients Protected</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">$81K</span>
+                    <span class="stat-label">Healthcare Costs Avoided</span>
+                </div>
+            </div>
+            
+            <img src="https://mcusercontent.com/a85d6cade6584c6b501b45583/images/5bed2f48-251d-d949-6ab9-6cdb17414d92.png" alt="Dashboard" class="dashboard-img" style="margin-top: 30px;">
+            
+            <div style="text-align: center; margin-top: 30px; font-size: 1.3em;">
+                <p style="color: #2e7d32;"><strong>This morning during prep: 3 more evictions prevented</strong></p>
+                <p style="color: #666; margin-top: 10px;">Every patient tracked. Every crisis prevented. Every service documented.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: YOUR INVESTMENT TIMELINE WITH SCALING CLARITY -->
+    <div class="slide">
+        <div class="slide-number">7</div>
+        <div class="property-badge">Property of KTI</div>
+        <h2>Your $75K Creates Permanent Change</h2>
+        <div class="tagline">"90 Days to Transform SWSHE Sites Forever"</div>
+        
+        <div class="content-box">
+            <div style="background: #f5f5f5; padding: 30px; border-radius: 15px;">
+                <h3 style="text-align: center; color: #c41230;">Investment Timeline:</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 30px;">
+                    <div style="text-align: center;">
+                        <h4 style="color: #c41230;">Month 1</h4>
+                        <p style="font-size: 1.1em;">Deploy evaluation at 3 sites<br>100 patients covered<br>Billing starts Day 7</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <h4 style="color: #d4af37;">Month 2-3</h4>
+                        <p style="font-size: 1.1em;">Every service documented<br>Medicaid claims processed<br>Workflows refined</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <h4 style="color: #2e7d32;">Month 4+</h4>
+                        <p style="font-size: 1.1em;">System self-sustains<br>No more grants needed<br>Ready to scale statewide</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: #e3f2fd; padding: 25px; border-radius: 15px; margin-top: 20px;">
+                <h3 style="text-align: center;">Scaling After Pilot Success:</h3>
+                <p style="font-size: 1.2em; text-align: center;">
+                    <strong>Each new site needs ~$25K for 90-day ramp</strong><br>
+                    Site pays back investment through Medicaid billing<br>
+                    Or sites can self-fund using operating reserves<br>
+                    <span style="color: #666;">No ongoing costs - Medicaid sustains forever</span>
+                </p>
+            </div>
+            
+            <div style="background: #e8f5e9; padding: 25px; border-radius: 15px; margin-top: 20px;">
+                <h3 style="text-align: center; color: #2e7d32;">CMS-Ready Documentation:</h3>
+                <ul style="font-size: 1.2em; line-height: 2;">
+                    <li>✓ Proof that prevention work is billable</li>
+                    <li>✓ Complete ROI documentation for SWSHE</li>
+                    <li>✓ Model ready for 869 Colorado sites</li>
+                    <li>✓ Template for national Medicaid policy</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: BUILT FOR HEALTHCARE WITH BARRIERS ADDRESSED -->
+    <div class="slide">
+        <div class="slide-number">8</div>
+        <div class="property-badge">Property of KTI</div>
+        <h2>Built for Value-Based Care</h2>
+        <div class="tagline">"Enterprise-Ready, Provider-Friendly"</div>
+        
+        <div class="content-box">
+            <div class="integration-grid">
+                <div class="integration-box">
+                    <h4>Clinical Integration</h4>
+                    <ul>
+                        <li><strong>EHR Ready:</strong> Epic/Cerner integrated</li>
+                        <li><strong>Documentation:</strong> Auto-generates notes</li>
+                        <li><strong>Workflow:</strong> No duplicate entry</li>
+                        <li><strong>Training:</strong> 2 hours total</li>
+                    </ul>
+                </div>
+                
+                <div class="integration-box">
+                    <h4>Population Health Impact</h4>
+                    <ul>
+                        <li><strong>HEDIS:</strong> 12 measures improved</li>
+                        <li><strong>Total Cost of Care:</strong> Reduced</li>
+                        <li><strong>Risk Stratification:</strong> Enabled</li>
+                        <li><strong>SDOH:</strong> Fully documented</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <h3 style="text-align: center;">Implementation Barriers Solved:</h3>
+                <table class="barrier-table">
+                    <tr>
+                        <th>Barrier</th>
+                        <th>Our Solution</th>
+                    </tr>
+                    <tr>
+                        <td>Provider burnout</td>
+                        <td>3x faster documentation</td>
+                    </tr>
+                    <tr>
+                        <td>Billing complexity</td>
+                        <td>Auto-coding with 94% accuracy</td>
+                    </tr>
+                    <tr>
+                        <td>Change resistance</td>
+                        <td>2-hour training, no workflow disruption</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="stats-grid" style="margin-top: 30px;">
+                <div class="stat-card">
+                    <span class="stat-number">2hrs</span>
+                    <span class="stat-label">Training Time</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">94%</span>
+                    <span class="stat-label">First-Pass Billing</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">3x</span>
+                    <span class="stat-label">Provider Efficiency</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">HIPAA Compliant</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: THE ASK WITH VALUE-BASED CARE -->
+    <div class="slide">
+        <div class="slide-number">9</div>
+        <div class="property-badge">Property of KTI</div>
+        <h1>Your $75K Changes Everything</h1>
+        
+        <div class="content-box" style="text-align: center;">
+            <div class="swshe-highlight">
+                <h2 style="color: white;">Success Unlocks $530M in Medicaid Funding</h2>
+                <p>Your investment proves Colorado's 869 SWSHE sites can bill Medicaid for supportive housing services</p>
+            </div>
+            
+            <div class="quote-box" style="font-style: normal;">
+                <p style="font-size: 1.3em;">
+                    We don't create new work.<br>
+                    We make the heroic work your teams already do<br>
+                    finally count—and finally pay.
+                </p>
+            </div>
+            
+            <div style="background: #e3f2fd; padding: 20px; border-radius: 15px; margin: 20px 0;">
+                <strong>Perfect for Value-Based Contracts:</strong><br>
+                ✓ Reduces total cost of care<br>
+                ✓ Improves HEDIS scores<br>
+                ✓ Documents SDOH interventions<br>
+                ✓ Enables population health management
+            </div>
+            
+            <div style="background: #fff3cd; padding: 30px; border-radius: 15px; margin: 30px 0;">
+                <h3 style="color: #f57c00;">$75K = Proof That Unlocks Everything</h3>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px;">
+                    <div>
+                        <h4 style="color: #c41230;">Immediate</h4>
+                        <p>3 sites operational<br>100 patients protected<br>Billing starts Day 7</p>
+                    </div>
+                    <div>
+                        <h4 style="color: #d4af37;">90 Days</h4>
+                        <p>Self-sustaining model<br>CMS documentation<br>172% ROI proven</p>
+                    </div>
+                    <div>
+                        <h4 style="color: #2e7d32;">Forever</h4>
+                        <p>SWSHE sites funded<br>$530M unlocked<br>National model</p>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="cta-button">Let's Transform SWSHE Together</button>
+            
+            <div style="margin-top: 40px;">
+                <img src="https://mcusercontent.com/a85d6cade6584c6b501b45583/images/e5a4753c-cb1c-583c-9bf0-af1785263808.png" alt="KTI Logo" width="120">
+                <p style="font-size: 1.2em; color: #666; margin-top: 20px;">
+                    <strong>Brittany Katalenas</strong><br>
+                    CEO & Founder, KTI<br>
+                    <a href="https://konnectedtech.com" style="color: #c41230;">konnectedtech.com</a><br>
+                    <em>Funded by Prime Health Challenge</em>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Interactive Billing Demo
+        function showBilling(domain) {
+            const services = {
+                housing: {
+                    codes: [
+                        { code: 'T1017', name: 'Housing Stabilization', value: 120 },
+                        { code: '90887', name: 'Case Management', value: 125 }
+                    ],
+                    intervention: 'TRUA assistance + Payment plan'
+                },
+                benefits: {
+                    codes: [
+                        { code: 'G0176', name: 'Benefits Counseling', value: 75 },
+                        { code: '98960', name: 'Financial Literacy', value: 90 }
+                    ],
+                    intervention: 'Benefits restoration + Recertification'
+                },
+                food: {
+                    codes: [
+                        { code: '97802', name: 'Nutrition Counseling', value: 85 },
+                        { code: 'Z59.4', name: 'Food Insecurity', value: 75 }
+                    ],
+                    intervention: 'SNAP application + Food bank referral'
+                }
+            };
+            
+            const service = services[domain];
+            const resultDiv = document.getElementById('billing-result');
+            const serviceTotal = service.codes.reduce((sum, code) => sum + code.value, 0);
+            
+            let html = `
+                <div style="border-left: 4px solid #2e7d32; padding-left: 15px;">
+                    <h3 style="color: #2e7d32; margin-bottom: 15px;">✓ Billable SDOH Services Triggered</h3>
+            `;
+            
+            service.codes.forEach(code => {
+                html += `
+                    <div style="display: flex; justify-content: space-between; margin: 10px 0; padding: 10px; background: white; border-radius: 5px;">
+                        <span><strong>${code.code}</strong> - ${code.name}</span>
+                        <span style="color: #2e7d32; font-weight: bold;">$${code.value}</span>
+                    </div>
+                `;
+            });
+            
+            html += `
+                <div style="margin-top: 15px; padding-top: 15px; border-top: 2px solid #e0e0e0;">
+                    <strong>Intervention:</strong> ${service.intervention}
+                </div>
+                <div style="margin-top: 10px;">
+                    <strong style="font-size: 1.2em; color: #2e7d32;">Monthly Value: $${serviceTotal}</strong>
+                </div>
+            </div>`;
+            
+            resultDiv.innerHTML = html;
+            resultDiv.style.display = 'block';
+        }
+        
+        // Chart 1: Preventable Issues
+        const preventableCtx = document.getElementById('preventableChart');
+        if (preventableCtx) {
+            new Chart(preventableCtx.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['Housing/Maint', 'Safety', 'Transport', 'Isolation', 'Food'],
+                    datasets: [{
+                        label: '% of PSH Patients Affected',
+                        data: [37.5, 28.6, 25.9, 20.5, 15.2],
+                        backgroundColor: ['#c41230', '#d4af37', '#ff6b35', '#1a1a1a', '#666666']
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '112 PSH Patients: ALL SDOH Issues Preventable & Billable',
+                            font: { size: 14 }
+                        },
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        // Chart 2: ROI - UPDATED WITH CORRECT NUMBERS
+        const roiCtx = document.getElementById('roiChart');
+        if (roiCtx) {
+            new Chart(roiCtx.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['Investment', 'Services Billed', 'Medicaid Saved', 'Total Return'],
+                    datasets: [{
+                        data: [100000, 45000, 127200, 172200],
+                        backgroundColor: ['#c41230', '#d4af37', '#2e7d32', '#1a1a1a']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Geneva Village: $1.72 Return Per $1 Invested',
+                            font: { size: 16, weight: 'bold' }
+                        },
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + (value/1000) + 'K';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
